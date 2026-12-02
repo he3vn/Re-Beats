@@ -298,26 +298,60 @@
       songTitle.textContent = `${song.title} [${song.diff.toUpperCase()}]`;
     }
 
-    stageVideo.play().catch(() => {});
-    //Im not the best at ts let me try animating ts
-    const tile = document.createElement("div");
-    tile.className = "tile";
-    tile.style.left = "50%";
-    tile.style.top = "10px";
-    tilesLayer.appendChild(tile);
-    tile.animate(
-      [
-        { transform: 'translateY(0px)' },
-        { transform: 'translateY(575px)' }
-      ],
-      {
-        duration: 700,
-        easing: 'ease-out',
-        fill: 'forwards'
-      }
-    );
+    stageVideo.play().catch(() => { });
 
+    const keyElements = Array.from(document.querySelectorAll(".key")) as HTMLDivElement[];
+
+    function setKeyPressed(key: string, pressed: boolean): void {
+      const el = keyElements.find((k) => k.dataset.key === key);
+      if (!el) return;
+      el.classList.toggle("pressed", pressed);
+    }
+
+    window.addEventListener("keydown", (e: KeyboardEvent): void => {
+      if (!e.repeat) setKeyPressed(e.key.toLowerCase(), true);
+    });
+
+    window.addEventListener("keyup", (e: KeyboardEvent): void => {
+      setKeyPressed(e.key.toLowerCase(), false);
+    });
+
+    const positions = [0, 25, 50, 75];
+    let count = 0;
+
+    const spawner = setInterval((): void => {
+      if (!tilesLayer) return;
+
+      const randomIndex = Math.floor(Math.random() * 4);
+      const randomPosition = positions[randomIndex];
+
+      const tile = document.createElement("div");
+      tile.className = "tile";
+      tile.style.left = `${randomPosition}%`;
+      tile.style.top = "10px";
+      tilesLayer.appendChild(tile);
+
+      const animation = tile.animate(
+        [
+          { transform: 'translateY(-200px)' },
+          { transform: 'translateY(580px)' }
+        ],
+        {
+          duration: 1800,
+          easing: 'linear',
+          fill: 'forwards'
+        }
+      );
+
+      animation.onfinish = (): void => {
+        tile.remove();
+      };
+
+      count++;
+      if (count >= 5) clearInterval(spawner);
+    }, 500);
   }
+
   initPlayPage();
 
   start?.addEventListener("click", (): void => {
