@@ -1,12 +1,14 @@
 "use strict";
 {
-    const STORAGE_KEY = "temz_beats_audio";
+    const AUDIO_KEY = "temz_beats_audio";
+    const SONG_KEY = "temz_beats_song";
     const start = document.getElementById("start");
     const settings = document.getElementById("settings");
     const quit = document.getElementById("quit");
     const modal = document.getElementById("modal");
     const close = document.getElementById("close");
     const back = document.getElementById("back");
+    const exit = document.getElementById("exit");
     const audio = document.getElementById("audio");
     const cover = document.getElementById("cover");
     const print = document.getElementById("print");
@@ -23,6 +25,12 @@
     const leftArrow = document.getElementById("left");
     const rightArrow = document.getElementById("right");
     const cardButtons = Array.from(document.querySelectorAll(".card"));
+    const stageVideo = document.getElementById("stagevideo");
+    const stageAudio = document.getElementById("stageaudio");
+    const songTitle = document.getElementById("songtitle");
+    const board = document.getElementById("board");
+    const tilesLayer = document.getElementById("tiles");
+    const scoreDisplay = document.getElementById("score");
     const playlist = [
         { title: "Re:Collect.mp3", src: "sounds/recollect.mp3", cover: "img/recollect.jpeg" },
         { title: "Stay Alive.mp3", src: "sounds/staypeak.mp3", cover: "img/stayalive.jpeg" },
@@ -41,7 +49,7 @@
             playing: !audio.paused,
             volume: audio.volume
         };
-        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        sessionStorage.setItem(AUDIO_KEY, JSON.stringify(state));
     }
     function applyVolumeUI(vol) {
         if (!fill || !thumb)
@@ -100,7 +108,7 @@
     function restoreAudioState() {
         if (!audio)
             return;
-        const raw = sessionStorage.getItem(STORAGE_KEY);
+        const raw = sessionStorage.getItem(AUDIO_KEY);
         if (!raw) {
             audio.volume = saved;
             applyVolumeUI(saved);
@@ -199,6 +207,17 @@
         applyVolumeUI(volume);
         saveAudioState();
     });
+    function launchSong(card) {
+        const song = {
+            title: card.dataset.title || "RE:COLLECT",
+            diff: card.dataset.diff || "normal",
+            audio: card.dataset.audio || "sounds/recollect.mp3",
+            video: card.dataset.video || "img/recollect.mp4"
+        };
+        sessionStorage.setItem(SONG_KEY, JSON.stringify(song));
+        saveAudioState();
+        window.location.href = "play.html";
+    }
     function selectCard(target) {
         if (cardButtons.length === 0)
             return;
@@ -212,9 +231,11 @@
             block: "nearest"
         });
     }
+    // Clicking ANY card immediately plays its video in play.html
     cardButtons.forEach((card, i) => {
         card.addEventListener("click", () => {
             selectCard(i);
+            launchSong(card);
         });
     });
     leftArrow?.addEventListener("click", () => {
@@ -223,6 +244,47 @@
     rightArrow?.addEventListener("click", () => {
         selectCard(selectedCard + 1);
     });
+    function initPlayPage() {
+        if (!stageVideo || !stageAudio || !board || !tilesLayer)
+            return;
+        const rawSong = sessionStorage.getItem(SONG_KEY);
+        const rawAudio = sessionStorage.getItem(AUDIO_KEY);
+        let song = {
+            title: "RE:COLLECT",
+            diff: "normal",
+            audio: "sounds/recollect.mp3",
+            video: "img/recollect.mp4"
+        };
+        if (rawSong) {
+            try {
+                song = JSON.parse(rawSong);
+            }
+            catch { }
+        }
+        if (rawAudio) {
+            try {
+                const audioState = JSON.parse(rawAudio);
+                stageAudio.volume = audioState.volume;
+            }
+            catch { }
+        }
+        stageVideo.src = song.video;
+        stageAudio.src = song.audio;
+        if (songTitle) {
+            songTitle.textContent = `${song.title} [${song.diff.toUpperCase()}]`;
+        }
+        // Play the background video right away
+        stageVideo.play().catch(() => { });
+        // =========================================================
+        // YOUR GAME CODE HERE (Tiles, D/F/J/K keys, score, speed)
+        // Available elements & data:
+        // - song.diff ("easy" | "normal" | "hard" | "insane")
+        // - stageAudio (call stageAudio.play() on your first tile click)
+        // - tilesLayer (<div id="tiles">) where you append .tile elements
+        // - scoreDisplay (<div id="score">)
+        // =========================================================
+    }
+    initPlayPage();
     start?.addEventListener("click", () => {
         saveAudioState();
         window.location.href = "game.html";
@@ -230,6 +292,9 @@
     back?.addEventListener("click", () => {
         saveAudioState();
         window.location.href = "index.html";
+    });
+    exit?.addEventListener("click", () => {
+        window.location.href = "game.html";
     });
     settings?.addEventListener("click", () => {
         modal?.classList.remove("hidden");
@@ -249,6 +314,9 @@
                 selectCard(selectedCard - 1);
             if (e.key === "ArrowRight")
                 selectCard(selectedCard + 1);
+            if (e.key === "Enter" && cardButtons[selectedCard]) {
+                launchSong(cardButtons[selectedCard]);
+            }
         }
     });
 }

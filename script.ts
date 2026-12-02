@@ -6,7 +6,15 @@
     volume: number;
   };
 
-  const STORAGE_KEY = "temz_beats_audio";
+  type SelectedSong = {
+    title: string;
+    diff: string;
+    audio: string;
+    video: string;
+  };
+
+  const AUDIO_KEY = "temz_beats_audio";
+  const SONG_KEY = "temz_beats_song";
 
   const start = document.getElementById("start") as HTMLButtonElement | null;
   const settings = document.getElementById("settings") as HTMLButtonElement | null;
@@ -14,6 +22,7 @@
   const modal = document.getElementById("modal") as HTMLDivElement | null;
   const close = document.getElementById("close") as HTMLButtonElement | null;
   const back = document.getElementById("back") as HTMLButtonElement | null;
+  const exit = document.getElementById("exit") as HTMLButtonElement | null;
 
   const audio = document.getElementById("audio") as HTMLAudioElement | null;
   const cover = document.getElementById("cover") as HTMLDivElement | null;
@@ -32,6 +41,13 @@
   const leftArrow = document.getElementById("left") as HTMLButtonElement | null;
   const rightArrow = document.getElementById("right") as HTMLButtonElement | null;
   const cardButtons = Array.from(document.querySelectorAll(".card")) as HTMLButtonElement[];
+
+  const stageVideo = document.getElementById("stagevideo") as HTMLVideoElement | null;
+  const stageAudio = document.getElementById("stageaudio") as HTMLAudioElement | null;
+  const songTitle = document.getElementById("songtitle") as HTMLDivElement | null;
+  const board = document.getElementById("board") as HTMLDivElement | null;
+  const tilesLayer = document.getElementById("tiles") as HTMLDivElement | null;
+  const scoreDisplay = document.getElementById("score") as HTMLDivElement | null;
 
   const playlist: { title: string; src: string; cover: string }[] = [
     { title: "Re:Collect.mp3", src: "sounds/recollect.mp3", cover: "img/recollect.jpeg" },
@@ -52,7 +68,7 @@
       playing: !audio.paused,
       volume: audio.volume
     };
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    sessionStorage.setItem(AUDIO_KEY, JSON.stringify(state));
   }
 
   function applyVolumeUI(vol: number): void {
@@ -108,7 +124,7 @@
 
   function restoreAudioState(): void {
     if (!audio) return;
-    const raw = sessionStorage.getItem(STORAGE_KEY);
+    const raw = sessionStorage.getItem(AUDIO_KEY);
     if (!raw) {
       audio.volume = saved;
       applyVolumeUI(saved);
@@ -210,6 +226,18 @@
     saveAudioState();
   });
 
+  function launchSong(card: HTMLButtonElement): void {
+    const song: SelectedSong = {
+      title: card.dataset.title || "RE:COLLECT",
+      diff: card.dataset.diff || "normal",
+      audio: card.dataset.audio || "sounds/recollect.mp3",
+      video: card.dataset.video || "img/recollect.mp4"
+    };
+    sessionStorage.setItem(SONG_KEY, JSON.stringify(song));
+    saveAudioState();
+    window.location.href = "play.html";
+  }
+
   function selectCard(target: number): void {
     if (cardButtons.length === 0) return;
     selectedCard = (target + cardButtons.length) % cardButtons.length;
@@ -223,9 +251,11 @@
     });
   }
 
+  // Clicking ANY card immediately plays its video in play.html
   cardButtons.forEach((card, i) => {
     card.addEventListener("click", (): void => {
       selectCard(i);
+      launchSong(card);
     });
   });
 
@@ -237,6 +267,53 @@
     selectCard(selectedCard + 1);
   });
 
+  function initPlayPage(): void {
+    if (!stageVideo || !stageAudio || !board || !tilesLayer) return;
+
+    const rawSong = sessionStorage.getItem(SONG_KEY);
+    const rawAudio = sessionStorage.getItem(AUDIO_KEY);
+
+    let song: SelectedSong = {
+      title: "RE:COLLECT",
+      diff: "normal",
+      audio: "sounds/recollect.mp3",
+      video: "img/recollect.mp4"
+    };
+
+    if (rawSong) {
+      try {
+        song = JSON.parse(rawSong) as SelectedSong;
+      } catch {}
+    }
+
+    if (rawAudio) {
+      try {
+        const audioState = JSON.parse(rawAudio) as SavedAudio;
+        stageAudio.volume = audioState.volume;
+      } catch {}
+    }
+
+    stageVideo.src = song.video;
+    stageAudio.src = song.audio;
+    if (songTitle) {
+      songTitle.textContent = `${song.title} [${song.diff.toUpperCase()}]`;
+    }
+
+    // Play the background video right away
+    stageVideo.play().catch(() => {});
+
+    // =========================================================
+    // YOUR GAME CODE HERE (Tiles, D/F/J/K keys, score, speed)
+    // Available elements & data:
+    // - song.diff ("easy" | "normal" | "hard" | "insane")
+    // - stageAudio (call stageAudio.play() on your first tile click)
+    // - tilesLayer (<div id="tiles">) where you append .tile elements
+    // - scoreDisplay (<div id="score">)
+    // =========================================================
+  }
+
+  initPlayPage();
+
   start?.addEventListener("click", (): void => {
     saveAudioState();
     window.location.href = "game.html";
@@ -245,6 +322,10 @@
   back?.addEventListener("click", (): void => {
     saveAudioState();
     window.location.href = "index.html";
+  });
+
+  exit?.addEventListener("click", (): void => {
+    window.location.href = "game.html";
   });
 
   settings?.addEventListener("click", (): void => {
@@ -266,6 +347,9 @@
     if (cardsContainer) {
       if (e.key === "ArrowLeft") selectCard(selectedCard - 1);
       if (e.key === "ArrowRight") selectCard(selectedCard + 1);
+      if (e.key === "Enter" && cardButtons[selectedCard]) {
+        launchSong(cardButtons[selectedCard]);
+      }
     }
   });
 }

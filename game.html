@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Temz Beats - Pick a Song</title>
+  <title>RE:Beats - Pick a Song</title>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -44,34 +44,34 @@
     <button id="left" class="arrow" title="Previous Song">◀</button>
 
     <div id="cards" class="cards">
-        <button class="card active" type="button">
-                <div class="art" style="background-image: url('img/recollect.jpeg');"></div>
-                <div class="name">RE:COLLECT</div>
-                <div class="meta">
-                  <span class="diff normal">NORMAL</span>
-                  <span class="time">02:45</span>
-                </div>
-              </button>
+      <button class="card active" type="button" data-title="RE:COLLECT" data-diff="normal" data-audio="sounds/recollect.mp3" data-video="img/recollect.mp4">
+        <div class="art" style="background-image: url('img/recollect.jpeg');"></div>
+        <div class="name">RE:COLLECT</div>
+        <div class="meta">
+          <span class="diff normal">NORMAL</span>
+          <span class="time">02:45</span>
+        </div>
+      </button>
 
-              <button class="card" type="button">
-                <div class="art" style="background-image: url('img/stayalive.jpeg');"></div>
-                <div class="name">STAY ALIVE</div>
-                <div class="meta">
-                  <span class="diff easy">EASY</span>
-                  <span class="time">04:22</span>
-                </div>
-              </button>
+      <button class="card" type="button" data-title="STAY ALIVE" data-diff="easy" data-audio="sounds/staypeak.mp3" data-video="img/stayalive.mp4">
+        <div class="art" style="background-image: url('img/stayalive.jpeg');"></div>
+        <div class="name">STAY ALIVE</div>
+        <div class="meta">
+          <span class="diff easy">EASY</span>
+          <span class="time">04:22</span>
+        </div>
+      </button>
 
-              <button class="card" type="button">
-                <div class="art" style="background-image: url('img/styx.jpeg');"></div>
-                <div class="name">STYX HELIX</div>
-                <div class="meta">
-                  <span class="diff hard">HARD</span>
-                  <span class="time">04:48</span>
-                </div>
-              </button>
+      <button class="card" type="button" data-title="STYX HELIX" data-diff="hard" data-audio="sounds/styxhelix.mp3" data-video="img/styx.mp4">
+        <div class="art" style="background-image: url('img/styx.jpeg');"></div>
+        <div class="name">STYX HELIX</div>
+        <div class="meta">
+          <span class="diff hard">HARD</span>
+          <span class="time">04:48</span>
+        </div>
+      </button>
 
-      <button class="card" type="button">
+      <button class="card" type="button" data-title="GOOD LOSER" data-diff="normal" data-audio="sounds/goodloser.mp3" data-video="img/julius.mp4">
         <div class="art" style="background-image: url('img/julius.jpg');"></div>
         <div class="name">GOOD LOSER</div>
         <div class="meta">
@@ -80,7 +80,7 @@
         </div>
       </button>
 
-      <button class="card" type="button">
+      <button class="card" type="button" data-title="CHOPSTICKS" data-diff="insane" data-audio="sounds/chopsticks.mp3" data-video="img/reid.mp4">
         <div class="art" style="background-image: url('img/reid.jpg');"></div>
         <div class="name">CHOPSTICKS</div>
         <div class="meta">
