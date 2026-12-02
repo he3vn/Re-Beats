@@ -1,6 +1,6 @@
 <div align="center">
 
-![HackClubbieHakari Banner](https://i.ytimg.com/vi/6lsubL4rq4A/maxresdefault.jpg)
+![HackClubbieHakari Banner](ss2.png)
 
 # Re:Beats
 
@@ -19,8 +19,8 @@
 
 ## Screenshots
 
-<img src="https://i.ibb.co/1twkdsrj/Screenshot-2026-11-28-153902.png" alt="Screenshot 2" />
-<img src="https://i.ibb.co/ZRysX4b6/Screenshot-2026-11-28-154027.png" alt="Screenshot 4" />
+<img src="ss1.png" alt="Screenshot 2" />
+<img src="ss3.png" alt="Screenshot 4" />
 
 ## How I built
 Re-Beats is built using html and ts its actually my first typescript project it was really fun especially with the animation i would search how to make go down htmldivelement etc... and was so happy when it worked and then shattered when it wasnt good  enough and had to ask ai to polish it but i managed to learn a lot of the syntax over this previous week
@@ -30,4 +30,4 @@ Inspiration from piano tiles.Songs are owned from kadokawa and some from PianoPr
 
 ## license
 
-Hakari is under the Freedom Gambling and Misery License
+Re:Beatsis under the Freedom Gambling and Misery License
