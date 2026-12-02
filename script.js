@@ -1,5 +1,5 @@
 "use strict";
-//Ok this is where i do the ts it would be super huge its the main thing of this project
+//This project is mostly ts lol yh for the tiles/piano and the other stuff im not the best at it so i didnt make some of the code enjoy tho
 {
     const getEl = (id) => document.getElementById(id);
     const audio = getEl("audio");
@@ -186,7 +186,6 @@
                 startSong(cards[activeCard]);
         }
     });
-    //Ok these are the different levels and ima js do speeds for the different my first version was horrendous i used ai to make the first part of it
     function playEasy() {
         return { speed: 320, spawnMs: 680, holdChance: 0.18, doubleChance: 0 };
     }
@@ -198,5 +197,199 @@
     }
     function playInsane() {
         return { speed: 730, spawnMs: 260, holdChance: 0.42, doubleChance: 0.34 };
+    }
+    if (stageVideo && stageAudio && board && tilesBox) {
+        const rawSong = sessionStorage.getItem("beats_song");
+        const song = rawSong
+            ? JSON.parse(rawSong)
+            : { title: "RE:COLLECT", diff: "normal", audio: "sounds/recollect.mp3", video: "img/recollect.mp4" };
+        if (rawAudio)
+            stageAudio.volume = JSON.parse(rawAudio).volume ?? 0.7;
+        stageVideo.src = song.video;
+        stageAudio.src = song.audio;
+        const titleHud = getEl("songtitle");
+        if (titleHud)
+            titleHud.textContent = `${song.title} [${song.diff.toUpperCase()}]`;
+        const level = song.diff === "easy" ? playEasy() :
+            song.diff === "hard" ? playHard() :
+                song.diff === "insane" ? playInsane() : playNormal();
+        const keys = ["d", "f", "j", "k"];
+        const lanes = [0, 25, 50, 75];
+        const keyBtns = Array.from(document.querySelectorAll(".key"));
+        const tiles = [];
+        let hp = 100;
+        let hits = 0;
+        let alive = true;
+        let lastLane = -1;
+        let lastTime = performance.now();
+        let timer = 0;
+        function updateHud() {
+            if (scoreText) {
+                scoreText.textContent = `${hp}`;
+                scoreText.classList.toggle("low", hp <= 40);
+            }
+            if (hitsText)
+                hitsText.textContent = `HITS: ${hits}`;
+        }
+        function showEndScreen(won, reason) {
+            if (!alive)
+                return;
+            alive = false;
+            stageVideo?.pause();
+            stageAudio?.pause();
+            const endTitle = getEl("endtitle");
+            if (endTitle) {
+                endTitle.textContent = won ? "STAGE CLEAR" : "GAME OVER";
+                endTitle.className = won ? "clear" : "danger";
+            }
+            if (getEl("endsong"))
+                getEl("endsong").textContent = `${song.title} [${song.diff.toUpperCase()}]`;
+            if (getEl("endhits"))
+                getEl("endhits").textContent = `TILES HIT: ${hits}`;
+            if (getEl("endreason"))
+                getEl("endreason").textContent = reason;
+            gameOver?.classList.remove("hidden");
+        }
+        function loseHp(reason) {
+            if (!alive)
+                return;
+            hp = Math.max(0, hp - 20);
+            updateHud();
+            board?.classList.add("hurt");
+            setTimeout(() => board?.classList.remove("hurt"), 140);
+            if (hp === 0)
+                showEndScreen(false, reason);
+        }
+        function addHit(gain) {
+            hits++;
+            hp = Math.min(100, hp + gain);
+            updateHud();
+        }
+        function spawnTile(skipLane = -1) {
+            let lane = Math.floor(Math.random() * 4);
+            while (lane === skipLane || lane === lastLane) {
+                lane = Math.floor(Math.random() * 4);
+            }
+            lastLane = lane;
+            const hold = Math.random() < level.holdChance;
+            const height = hold ? 260 : 145;
+            const el = document.createElement("div");
+            el.className = hold ? "tile hold" : "tile";
+            el.style.left = `${lanes[lane]}%`;
+            el.style.height = `${height}px`;
+            el.textContent = hold ? "HOLD" : "";
+            const item = { lane, y: -height, height, hold, holding: false, done: false, el };
+            el.style.transform = `translateY(${item.y}px)`;
+            el.addEventListener("pointerdown", (e) => {
+                e.stopPropagation();
+                unlockAudio();
+                hitLane(lane);
+            });
+            el.addEventListener("pointerup", () => releaseLane(lane));
+            tilesBox?.appendChild(el);
+            tiles.push(item);
+            return lane;
+        }
+        function hitLane(lane) {
+            if (!alive || !board)
+                return;
+            const hitLine = board.clientHeight - 120;
+            const target = tiles.find((t) => t.lane === lane && !t.done && t.y + t.height >= hitLine - 110 && t.y <= hitLine + 95);
+            if (!target) {
+                loseHp("WRONG KEY (-20)");
+                return;
+            }
+            if (target.hold) {
+                target.holding = true;
+                target.el.classList.add("holding");
+            }
+            else {
+                target.done = true;
+                target.el.classList.add("hit");
+                addHit(2);
+            }
+        }
+        function releaseLane(lane) {
+            if (!alive || !board)
+                return;
+            const hitLine = board.clientHeight - 120;
+            for (const t of tiles) {
+                if (t.lane === lane && t.hold && t.holding && !t.done) {
+                    t.holding = false;
+                    t.el.classList.remove("holding");
+                    if (t.y >= hitLine - 75) {
+                        t.done = true;
+                        t.el.classList.add("hit");
+                        addHit(4);
+                    }
+                    else {
+                        t.done = true;
+                        t.el.classList.add("miss");
+                        loseHp("LET GO EARLY (-20)");
+                    }
+                }
+            }
+        }
+        window.addEventListener("keydown", (e) => {
+            const idx = keys.indexOf(e.key.toLowerCase());
+            if (idx === -1 || e.repeat || !alive)
+                return;
+            keyBtns[idx]?.classList.add("pressed");
+            hitLane(idx);
+        });
+        window.addEventListener("keyup", (e) => {
+            const idx = keys.indexOf(e.key.toLowerCase());
+            if (idx === -1)
+                return;
+            keyBtns[idx]?.classList.remove("pressed");
+            releaseLane(idx);
+        });
+        stageAudio.addEventListener("ended", () => showEndScreen(true, `FINAL HP: ${hp}`));
+        getEl("restart")?.addEventListener("click", () => window.location.reload());
+        getEl("quitplay")?.addEventListener("click", () => { window.location.href = "game.html"; });
+        updateHud();
+        stageVideo.play().catch(() => { });
+        stageAudio.play().catch(() => { });
+        spawnTile();
+        function loop(now) {
+            if (!alive || !board)
+                return;
+            const dt = Math.min(0.05, (now - lastTime) / 1000);
+            lastTime = now;
+            timer += dt * 1000;
+            if (timer >= level.spawnMs) {
+                timer = 0;
+                const first = spawnTile();
+                if (Math.random() < level.doubleChance)
+                    spawnTile(first);
+            }
+            const bottom = board.clientHeight;
+            const hitLine = bottom - 120;
+            for (let i = tiles.length - 1; i >= 0; i--) {
+                const t = tiles[i];
+                t.y += level.speed * dt;
+                t.el.style.transform = `translateY(${t.y}px)`;
+                if (t.hold && t.holding && !t.done && t.y >= hitLine - 25) {
+                    t.done = true;
+                    t.holding = false;
+                    t.el.classList.remove("holding");
+                    t.el.classList.add("hit");
+                    addHit(4);
+                }
+                // WHEN YOU MISS ZA TILE YOU GET ZA PENALTY
+                if (!t.done && t.y > bottom - 10) {
+                    t.done = true;
+                    t.el.classList.add("miss");
+                    loseHp("MISSED TILE (-20)");
+                }
+                if (t.y > bottom + 40) {
+                    t.el.remove();
+                    tiles.splice(i, 1);
+                }
+            }
+            if (alive)
+                requestAnimationFrame(loop);
+        }
+        requestAnimationFrame(loop);
     }
 }
