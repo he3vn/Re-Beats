@@ -231,7 +231,6 @@
             block: "nearest"
         });
     }
-    // Clicking ANY card immediately plays its video in play.html
     cardButtons.forEach((card, i) => {
         card.addEventListener("click", () => {
             selectCard(i);
@@ -273,16 +272,21 @@
         if (songTitle) {
             songTitle.textContent = `${song.title} [${song.diff.toUpperCase()}]`;
         }
-        // Play the background video right away
         stageVideo.play().catch(() => { });
-        // =========================================================
-        // YOUR GAME CODE HERE (Tiles, D/F/J/K keys, score, speed)
-        // Available elements & data:
-        // - song.diff ("easy" | "normal" | "hard" | "insane")
-        // - stageAudio (call stageAudio.play() on your first tile click)
-        // - tilesLayer (<div id="tiles">) where you append .tile elements
-        // - scoreDisplay (<div id="score">)
-        // =========================================================
+        //Im not the best at ts let me try animating ts
+        const tile = document.createElement("div");
+        tile.className = "tile";
+        tile.style.left = "50%";
+        tile.style.top = "10px";
+        tilesLayer.appendChild(tile);
+        tile.animate([
+            { transform: 'translateY(0px)' },
+            { transform: 'translateY(600px)' }
+        ], {
+            duration: 700,
+            easing: 'ease-out',
+            fill: 'forwards'
+        });
     }
     initPlayPage();
     start?.addEventListener("click", () => {
