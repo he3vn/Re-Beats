@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temz Beats</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <img src="img/menu.png" class="bg" alt="Background">
+  <div class="overlay"></div>
+
+  <div class="title">TEMZ BEATS</div>
+
+  <div id="player" class="player">
+    <div class="stage">
+      <div id="cover" class="cover"></div>
+      <div id="vinyl" class="vinyl">
+        <div id="print" class="print"></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div id="track" class="track">RECOLLECT.MP3</div>
+      <div class="transport">
+        <button id="prev" class="ctrl" title="Previous">|◀</button>
+        <button id="toggle" class="ctrl play" title="Play / Pause">▶</button>
+        <button id="next" class="ctrl" title="Next">▶|</button>
+      </div>
+      <div class="volume">
+        <span id="mute" class="vol">VOL</span>
+        <div id="bar" class="bar">
+          <div id="fill" class="fill"></div>
+          <div id="thumb" class="thumb"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="audio" src="sounds/recollect.mp3" preload="auto"></audio>
+  <div class="menu">
+      <button id="start" class="item green">Start</button>
+      <button id="settings" class="item amber">Settings</button>
+      <button id="quit" class="item crimson">Quit</button>
+  </div>
+
+  <div id="modal" class="modal hidden">
+      <div class="header">
+          <span>SETTINGS</span>
+          <button id="close" class="close">X</button>
+      </div>
+      <div class="body">
+          <p>Sound Volume:</p>
+          <p>Keybinds: D F J K</p>
+      </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
