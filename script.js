@@ -281,7 +281,7 @@
         tilesLayer.appendChild(tile);
         tile.animate([
             { transform: 'translateY(0px)' },
-            { transform: 'translateY(600px)' }
+            { transform: 'translateY(575px)' }
         ], {
             duration: 700,
             easing: 'ease-out',
