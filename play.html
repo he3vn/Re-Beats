@@ -14,7 +14,8 @@
   <div id="songtitle" class="hud">RE:COLLECT</div>
 
   <div id="board" class="board">
-    <div id="score" class="score">0</div>
+    <div id="score" class="score">100</div>
+    <div id="hits" class="hits">HITS: 0</div>
 
     <div class="lanes">
       <div class="lane" data-lane="0"></div>
@@ -32,6 +33,21 @@
       <div class="key" data-key="f">F</div>
       <div class="key" data-key="j">J</div>
       <div class="key" data-key="k">K</div>
+    </div>
+  </div>
+
+  <div id="gameover" class="modal hidden">
+    <div class="header">
+      <span id="endtitle" class="danger">GAME OVER</span>
+    </div>
+    <div class="body endbody">
+      <p id="endsong">RE:COLLECT [NORMAL]</p>
+      <p id="endhits">TILES HIT: 0</p>
+      <p id="endreason">HP DROPPED TO 0</p>
+      <div class="endactions">
+        <button id="restart" class="item green">Restart</button>
+        <button id="quitplay" class="item crimson">Back</button>
+      </div>
     </div>
   </div>
 
