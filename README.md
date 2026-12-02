@@ -1,15 +1,16 @@
 <div align="center">
 
-![HackClubbieHakari Banner](ss2.png)
+![Re:Beats Banner](ss2.png)
 
 # Re:Beats
 
-**A cool piano style rezero rtythm game**  
-*Made in Typescript html and css*
+**A cool piano-style Re:Zero rhythm game**  
+*Made with TypeScript, HTML, and CSS*
 
 [![Built for Hack Club](https://img.shields.io/badge/Built%20for-Hack%20Club-ec3750?style=for-the-badge&logo=hackclub&logoColor=white)](https://hackclub.com)
-[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
-[![Slack Bolt](https://img.shields.io/badge/Slack-Bolt%20API-4A154B?style=for-the-badge&logo=slack&logoColor=white)](https://api.slack.com)
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 
 > Beat it to zero
 
@@ -19,15 +20,17 @@
 
 ## Screenshots
 
-<img src="ss1.png" alt="Screenshot 2" />
-<img src="ss3.png" alt="Screenshot 4" />
+<img src="ss1.png" alt="Screenshot 1" />
+<img src="ss3.png" alt="Screenshot 2" />
 
-## How I built
-Re-Beats is built using html and ts its actually my first typescript project it was really fun especially with the animation i would search how to make go down htmldivelement etc... and was so happy when it worked and then shattered when it wasnt good  enough and had to ask ai to polish it but i managed to learn a lot of the syntax over this previous week
+## How I built it
 
-## thanks
-Inspiration from piano tiles.Songs are owned from kadokawa and some from PianoPrince.
+Re:Beats is built with HTML, CSS, and TypeScript. It's actually my first TypeScript project, and it was really fun, especially the animations. I would search for how to make divs move down the screen, and I was so happy when it worked, then crushed when it wasn't good enough and I had to ask AI to help polish it. Still, I managed to learn a lot of the syntax over this past week.
 
-## license
+## Thanks
 
-Re:Beatsis under the Freedom Gambling and Misery License
+Inspired by Piano Tiles. Songs are owned by Kadokawa and some by PianoPrince.
+
+## License
+
+Re:Beats is under the Freedom Gambling and Misery License.
