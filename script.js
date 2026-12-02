@@ -6,6 +6,8 @@
     const modal = document.getElementById("modal");
     const close = document.getElementById("close");
     const audio = document.getElementById("audio");
+    const cover = document.getElementById("cover");
+    const print = document.getElementById("print");
     const vinyl = document.getElementById("vinyl");
     const track = document.getElementById("track");
     const prev = document.getElementById("prev");
@@ -16,7 +18,9 @@
     const thumb = document.getElementById("thumb");
     const mute = document.getElementById("mute");
     const playlist = [
-        { title: "RECOLLECT.MP3", src: "sounds/recollect.mp3" }
+        { title: "Re:Collect.mp3", src: "sounds/recollect.mp3", cover: "img/recollect.jpeg" },
+        { title: "Stay Alive.mp3", src: "sounds/staypeak.mp3", cover: "img/stayalive.jpeg" },
+        { title: "StyxHelix.mp3", src: "sounds/styxhelix.mp3", cover: "img/styx.jpeg" }
     ];
     let index = 0;
     let dragging = false;
@@ -40,6 +44,10 @@
         const song = playlist[index];
         audio.src = song.src;
         track.textContent = song.title;
+        if (cover)
+            cover.style.backgroundImage = `url("${song.cover}")`;
+        if (print)
+            print.style.backgroundImage = `url("${song.cover}")`;
         if (autoplay) {
             audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
         }

@@ -19,9 +19,9 @@
   const mute = document.getElementById("mute") as HTMLSpanElement | null;
 
   const playlist: { title: string; src: string; cover: string }[] = [
-    { title: "Re:Collect.mp3", src: "sounds/recollect.mp3", cover: "img/cover.png" },
-    { title: "Stay Alive.mp3", src: "sounds/staypeak.mp3", cover: "img/cover2.png" },
-    { title: "SONG3.MP3", src: "sounds/song3.mp3", cover: "img/cover3.png" }
+    { title: "Re:Collect.mp3", src: "sounds/recollect.mp3", cover: "img/recollect.jpeg" },
+    { title: "Stay Alive.mp3", src: "sounds/staypeak.mp3", cover: "img/stayalive.jpeg" },
+    { title: "StyxHelix.mp3", src: "sounds/styxhelix.mp3", cover: "img/styx.jpeg" }
   ];
 
   let index = 0;
