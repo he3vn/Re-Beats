@@ -1,6 +1,6 @@
 <div align="center">
 
-![Re:Beats Banner](ss2.png)
+![Re:Beats Banner](img/ss2.png)
 
 # Re:Beats
 
@@ -20,8 +20,8 @@
 
 ## Screenshots
 
-<img src="ss1.png" alt="Screenshot 1" />
-<img src="ss3.png" alt="Screenshot 2" />
+<img src="img/ss1.png" alt="Screenshot 1" />
+<img src="img/ss3.png" alt="Screenshot 2" />
 
 ## How I built it
 
